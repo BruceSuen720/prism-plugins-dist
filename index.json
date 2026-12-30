@@ -1,0 +1,1446 @@
+{
+  "api_version": "prism.plugin/v3",
+  "name": "Prism 官方插件市场",
+  "visibility": "public",
+  "updated_at": "2026-12-30T04:54:29Z",
+  "plugins": [
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "115-checkin",
+      "name": "115 每日签到",
+      "version": "1.2.4",
+      "author": "Prism Community",
+      "category": "账号与站点",
+      "description": "每日定时完成 115 签到并记录积分与连签天数，可选推送结果通知。",
+      "kind": "automation",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "default_cron": "15 8 * * *",
+      "permissions": [
+        "open115:checkin",
+        "kv:rw",
+        "notify:send"
+      ],
+      "secret_keys": [],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "schedules": [
+        {
+          "id": "daily-checkin",
+          "spec": "15 8 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/115-checkin",
+          "label": "115 签到",
+          "icon": "CalendarCheck",
+          "accent": "amber",
+          "placement": "hub_only",
+          "search_keywords": [
+            "115",
+            "签到",
+            "积分",
+            "枫叶"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/115-checkin_linux_amd64.tar.gz",
+          "sha256": "d62fd3b0c7d01def0de860eb6d2616ae2710147a38309bc361267ee8298aace2",
+          "size_bytes": 2920382,
+          "entrypoint": "prism-plugin-115-checkin"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/115-checkin_linux_arm64.tar.gz",
+          "sha256": "86fd78e44cf7ff1b3c8bff879409fe378fdf449edac83cc0cf3bd84467c1c48d",
+          "size_bytes": 2627086,
+          "entrypoint": "prism-plugin-115-checkin"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "chart-auto-sub",
+      "name": "热门榜单自动追更",
+      "version": "2.1.3",
+      "author": "Prism Community",
+      "category": "发现与追更",
+      "description": "追踪猫眼热度榜与 TMDB 热门趋势并自动加入追更，猫眼异常时自动回退 TMDB。",
+      "kind": "automation",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "default_cron": "0 9 * * *",
+      "permissions": [
+        "kv:rw",
+        "catalog:read",
+        "governance:write"
+      ],
+      "secret_keys": [],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "schedules": [
+        {
+          "id": "daily-chart-sync",
+          "spec": "0 9 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/chart-auto-sub",
+          "label": "热门榜单追更",
+          "icon": "TrendingUp",
+          "accent": "emerald",
+          "placement": "hub_only",
+          "search_keywords": [
+            "榜单",
+            "猫眼",
+            "tmdb",
+            "热门",
+            "趋势",
+            "自动追更"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/chart-auto-sub_linux_amd64.tar.gz",
+          "sha256": "e9aaa5a001315b08ae74445acbf99784f19c2673cb5b1f965c2fc29fef2c8c80",
+          "size_bytes": 2948667,
+          "entrypoint": "prism-plugin-chart-auto-sub"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/chart-auto-sub_linux_arm64.tar.gz",
+          "sha256": "7aeda2820fb03e7202fb3c04ed9145d5d416559be9cec4d94da51fc216b543db",
+          "size_bytes": 2653806,
+          "entrypoint": "prism-plugin-chart-auto-sub"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "douban-assistant",
+      "name": "豆瓣追片助手",
+      "version": "2.1.3",
+      "author": "Prism Community",
+      "category": "发现与追更",
+      "description": "同步豆瓣想看列表并监控即将开播剧集，支持自动订阅与开播提醒。",
+      "kind": "automation",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "default_cron": "0 */4 * * *",
+      "permissions": [
+        "kv:rw",
+        "catalog:read",
+        "governance:write",
+        "notify:send"
+      ],
+      "secret_keys": [],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "schedules": [
+        {
+          "id": "sync-wish",
+          "spec": "0 */4 * * *",
+          "enabled_by_default": false
+        },
+        {
+          "id": "coming-watch",
+          "spec": "0 10 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/douban-assistant",
+          "label": "豆瓣追片助手",
+          "icon": "Heart",
+          "accent": "rose",
+          "placement": "hub_only",
+          "search_keywords": [
+            "豆瓣",
+            "想看",
+            "将映",
+            "开播",
+            "提醒",
+            "追片"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/douban-assistant_linux_amd64.tar.gz",
+          "sha256": "2c54fb3e4537693279e63a96521bbc8c09005ba2eee3c8dd5613263d3c586411",
+          "size_bytes": 3002290,
+          "entrypoint": "prism-plugin-douban-assistant"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/douban-assistant_linux_arm64.tar.gz",
+          "sha256": "a014bf78a335f1d899ec9e957f44566bc5f2f402b9d70e989f9c21549d340c00",
+          "size_bytes": 2703095,
+          "entrypoint": "prism-plugin-douban-assistant"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "pt-site-message",
+      "name": "PT 站内信定时通知",
+      "version": "1.2.2",
+      "author": "Prism Community",
+      "category": "账号与站点",
+      "description": "定期检查 PT 站点未读站内信，过滤噪音后去重推送。",
+      "kind": "automation",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "default_cron": "0 */6 * * *",
+      "permissions": [
+        "pt:read",
+        "kv:rw",
+        "notify:send"
+      ],
+      "secret_keys": [],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "schedules": [
+        {
+          "id": "pt-unread-check",
+          "spec": "0 */6 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/pt-site-message",
+          "label": "PT 站内信",
+          "icon": "Mail",
+          "accent": "sky",
+          "placement": "hub_only",
+          "search_keywords": [
+            "pt",
+            "站内信",
+            "未读",
+            "通知"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-site-message_linux_amd64.tar.gz",
+          "sha256": "29ae517df9047b18ab1073de8e8457a95888e9ac0fe83860bd516b21ab0bd4b8",
+          "size_bytes": 2920620,
+          "entrypoint": "prism-plugin-pt-site-message"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-site-message_linux_arm64.tar.gz",
+          "sha256": "82fa183a4b4a69e31334c89c3c9195220e8d914296fe756c6e236e2c83e7ae9e",
+          "size_bytes": 2627456,
+          "entrypoint": "prism-plugin-pt-site-message"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "subscribe-reminder",
+      "name": "每日剧集追更提醒",
+      "version": "1.2.2",
+      "author": "Prism Community",
+      "category": "发现与追更",
+      "description": "汇总当日待更新剧集与订阅动态，自动分页推送并避免失败丢消息。",
+      "kind": "automation",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "default_cron": "0 8 * * *",
+      "permissions": [
+        "calendar:read",
+        "governance:digest",
+        "kv:rw",
+        "notify:send"
+      ],
+      "secret_keys": [],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "schedules": [
+        {
+          "id": "daily-reminder",
+          "spec": "0 8 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/subscribe-reminder",
+          "label": "追更提醒",
+          "icon": "BellRing",
+          "accent": "blue",
+          "placement": "hub_only",
+          "search_keywords": [
+            "追更",
+            "日历",
+            "提醒",
+            "摘要",
+            "企微"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/subscribe-reminder_linux_amd64.tar.gz",
+          "sha256": "d3a05863ff99a747f510b13f323cef17ff39edcc95e9b2814283544e9753c35b",
+          "size_bytes": 2925825,
+          "entrypoint": "prism-plugin-subscribe-reminder"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/subscribe-reminder_linux_arm64.tar.gz",
+          "sha256": "8d5a30b752dc920bf0daf1dc270722aaae6c02ceac8e9feef15aba609be986ec",
+          "size_bytes": 2633562,
+          "entrypoint": "prism-plugin-subscribe-reminder"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "anime-rss-sub",
+      "name": "新番与 RSS 自动追番",
+      "version": "2.1.1",
+      "author": "Prism Community",
+      "category": "发现与追更",
+      "description": "订阅 Bangumi、B站追番列表（RSSHub）或自定义 RSS，自动加入追番。",
+      "kind": "automation",
+      "runtime": "declarative",
+      "runtime_kind": "rss_subscribe",
+      "default_cron": "0 */4 * * *",
+      "guide": {
+        "title": "如何获取 Bangumi / B站追番 RSS 与 B站 UID",
+        "summary": "推荐先在下方选择内置预设快速填入订阅地址，再按需补充 B站 UID 或关键词过滤。",
+        "steps": [
+          "Bangumi 每日新番：直接选择「Bangumi 每日新番」预设即可使用 https://bgm.tv/feed/home，无需额外填写 UID。",
+          "B站追番列表：浏览器打开你的 B站个人空间，地址栏形如 https://space.bilibili.com/123456，复制末尾纯数字 UID 填入下方「B站 UID」。",
+          "使用自建 RSSHub：如公共节点访问受限，可将「RSS 订阅地址」替换为 https://你的RSSHub域名/bilibili/user/bangumi/你的UID。",
+          "自定义 RSS：选择「自定义新番 RSS」预设并填入 RSS 地址，再展开「过滤与通知选项」配置筛选规则。"
+        ],
+        "example": "B站主页: https://space.bilibili.com/123456  →  UID 填 123456\n自建 RSSHub: https://rsshub.example.com/bilibili/user/bangumi/123456"
+      },
+      "schedules": [
+        {
+          "id": "default",
+          "spec": "0 */4 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "schema": [
+        {
+          "key": "rss_url",
+          "label": "RSS 订阅地址",
+          "type": "text",
+          "placeholder": "https://bgm.tv/feed/home",
+          "required": true,
+          "section": "订阅源设置",
+          "help": "可直接使用预设地址；B站预设支持 {{uid}} 占位符，若公共 RSSHub 不稳定可替换为自建 RSSHub 域名。",
+          "example": "https://bgm.tv/feed/home"
+        },
+        {
+          "key": "uid",
+          "label": "B站 UID",
+          "type": "text",
+          "placeholder": "例如 123456",
+          "section": "订阅源设置",
+          "help": "登录 B站后进入「个人空间」，从地址栏 space.bilibili.com/<UID> 复制纯数字 UID；使用 Bangumi 或自定义源时留空。",
+          "example": "123456"
+        },
+        {
+          "key": "include_keywords",
+          "label": "包含关键词",
+          "type": "text",
+          "placeholder": "可选，例如 简体,1080p",
+          "section": "过滤与通知选项",
+          "collapsible": true,
+          "default_open": false,
+          "help": "仅订阅标题包含任意指定关键词的条目，多个关键词用英文逗号分隔；留空表示不过滤。",
+          "example": "简体,1080p"
+        },
+        {
+          "key": "exclude_keywords",
+          "label": "排除关键词",
+          "type": "text",
+          "placeholder": "可选，例如 合集,生肉",
+          "section": "过滤与通知选项",
+          "collapsible": true,
+          "default_open": false,
+          "help": "跳过标题命中任意排除词的条目，多个关键词用英文逗号分隔；留空表示不排除。",
+          "example": "合集,生肉"
+        },
+        {
+          "key": "max_items",
+          "label": "单次最大处理条数",
+          "type": "number",
+          "default": 20,
+          "section": "过滤与通知选项",
+          "collapsible": true,
+          "default_open": false,
+          "unit": "条",
+          "help": "限制每次拉取 RSS 最多处理的条目数，防止订阅源首次导入时一次创建过多任务。"
+        },
+        {
+          "key": "notify",
+          "label": "新增订阅时发送通知",
+          "type": "boolean",
+          "default": true,
+          "section": "过滤与通知选项",
+          "collapsible": true,
+          "default_open": false,
+          "help": "开启后每次自动新增追番订阅时通过 Prism 系统通知中心发送提醒。"
+        }
+      ],
+      "action": {
+        "feed_url_key": "rss_url",
+        "media_type": "tv",
+        "notify_on_success": true
+      },
+      "presets": [
+        {
+          "id": "bangumi",
+          "label": "Bangumi 每日新番",
+          "description": "订阅 Bangumi 每日新番并自动加入追番。",
+          "cron": "0 */4 * * *",
+          "settings": {
+            "rss_url": "https://bgm.tv/feed/home",
+            "max_items": 20,
+            "notify": true
+          }
+        },
+        {
+          "id": "bilibili-rsshub",
+          "label": "B站追番列表 (RSSHub)",
+          "description": "通过 RSSHub 同步指定 UID 的 B站追番列表。",
+          "cron": "0 */6 * * *",
+          "settings": {
+            "rss_url": "https://rsshub.app/bilibili/user/bangumi/{{uid}}",
+            "max_items": 20,
+            "notify": true
+          }
+        },
+        {
+          "id": "custom",
+          "label": "自定义新番 RSS",
+          "description": "填写自定义 RSS 订阅源并按关键词过滤。",
+          "cron": "0 */4 * * *",
+          "settings": {
+            "rss_url": "",
+            "max_items": 20,
+            "notify": true
+          }
+        }
+      ],
+      "ui": {
+        "tier": "none"
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "service-health-check",
+      "name": "外部服务健康巡检与通知",
+      "version": "1.2.1",
+      "author": "Prism Community",
+      "category": "服务联动",
+      "description": "定期巡检外部媒体服务、下载器或代理节点的健康状态并推送通知。",
+      "kind": "automation",
+      "runtime": "declarative",
+      "runtime_kind": "http_notify",
+      "default_cron": "*/15 * * * *",
+      "guide": {
+        "title": "常见媒体服务健康检查接口示例",
+        "summary": "填写免登录、正常时返回 HTTP 200 的健康检查地址即可。",
+        "steps": [
+          "Emby / Jellyfin：在服务地址后拼接 /System/Ping（例如 http://你的服务地址:8096/System/Ping）。",
+          "Lux：在服务地址后拼接 /api/v1/health（例如 http://你的服务地址:8080/api/v1/health）。",
+          "qBittorrent：在服务地址后拼接 /api/v2/app/version（若开启免密访问可返回版本号；也可改为首页探活）。",
+          "OpenList / AList：在服务地址后拼接 /ping（例如 http://你的服务地址:5244/ping）。"
+        ],
+        "example": "Emby: http://your-emby-host:8096/System/Ping\nLux: http://your-lux-host:8080/api/v1/health\nqBittorrent: http://your-qb-host:8085/api/v2/app/version\nOpenList: http://your-openlist-host:5244/ping"
+      },
+      "schedules": [
+        {
+          "id": "default",
+          "spec": "*/15 * * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "schema": [
+        {
+          "key": "health_url",
+          "label": "健康检查 URL",
+          "type": "text",
+          "placeholder": "http://your-service:8080/api/v1/health",
+          "required": true,
+          "section": "巡检目标",
+          "help": "填写可通过 GET 访问并返回 HTTP 200 的健康检查地址（如 /System/Ping、/api/v1/health、/api/v2/app/version、/ping）。",
+          "example": "http://your-openlist-host:5244/ping"
+        },
+        {
+          "key": "service_name",
+          "label": "服务名称",
+          "type": "text",
+          "default": "外部媒体服务",
+          "section": "巡检目标",
+          "help": "仅用于通知标题与摘要展示，建议写成易辨认的服务名（如「客厅 Emby」「主下载器 qBittorrent」）。",
+          "example": "客厅 Emby"
+        }
+      ],
+      "action": {
+        "method": "GET",
+        "url": "{{health_url}}",
+        "notify_title": "健康巡检：{{service_name}}",
+        "notify_template": "服务 {{service_name}} 状态正常 (HTTP {{status_code}})\n摘要：{{response_summary}}"
+      },
+      "ui": {
+        "tier": "none"
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "webhook-trigger",
+      "name": "服务 Webhook 定时触发器",
+      "version": "2.1.2",
+      "author": "Prism Community",
+      "category": "服务联动",
+      "description": "定时触发外部 HTTP/Webhook 接口，内置 Emby 扫库与 OpenList 目录刷新预设。",
+      "kind": "automation",
+      "runtime": "declarative",
+      "runtime_kind": "webhook",
+      "default_cron": "0 */6 * * *",
+      "secret_keys": [
+        "auth_token"
+      ],
+      "guide": {
+        "title": "如何获取目标服务 Webhook 地址与鉴权密钥",
+        "summary": "先按目标服务选择预设，再将地址替换为你的实际服务地址，并按下面对应方式获取 Token / API Key。",
+        "steps": [
+          "Emby / Jellyfin 扫库：登录后台 →「高级 / API 密钥」新建或复制 API Key，鉴权请求头保持 X-Emby-Token，前缀留空，Token 填该 API Key。",
+          "OpenList / AList 目录刷新：登录管理后台 →「设置 → 其他」复制管理员令牌（Token），鉴权请求头保持 Authorization，前缀留空。",
+          "通用 Bearer Webhook：向目标平台管理员或开发者设置申请 Webhook URL 与访问密钥，鉴权请求头填 Authorization，前缀保留 \"Bearer \"（注意末尾有一个空格）。",
+          "无鉴权内部接口可直接将「鉴权密钥 / Token」留空；如需自定义 JSON 请求体，展开下方「高级请求体与通知」填写。",
+          "若 Prism 运行在 Docker 桥接网络中，请将预设中的 127.0.0.1 替换为宿主机局域网 IP 或 Docker 服务名。"
+        ],
+        "example": "Emby 扫库 URL: http://你的服务地址:8096/Library/Refresh\nOpenList 刷新 URL: http://你的服务地址:5244/api/fs/list"
+      },
+      "schedules": [
+        {
+          "id": "default",
+          "spec": "0 */6 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "schema": [
+        {
+          "key": "url",
+          "label": "目标 URL",
+          "type": "text",
+          "placeholder": "https://example.com/webhook",
+          "required": true,
+          "section": "基础请求",
+          "help": "填入目标服务的完整 HTTP/HTTPS 接口地址（含端口与路径）。",
+          "example": "https://example.com/webhook"
+        },
+        {
+          "key": "method",
+          "label": "HTTP 方法",
+          "type": "segmented",
+          "default": "POST",
+          "section": "基础请求",
+          "help": "按目标接口文档选择请求方式；Emby 扫库与 OpenList 目录刷新均为 POST。",
+          "options": [
+            {
+              "label": "POST",
+              "value": "POST"
+            },
+            {
+              "label": "GET",
+              "value": "GET"
+            },
+            {
+              "label": "PUT",
+              "value": "PUT"
+            }
+          ]
+        },
+        {
+          "key": "auth_token",
+          "label": "鉴权密钥 / Token",
+          "type": "password",
+          "secret": true,
+          "section": "身份鉴权（可选）",
+          "help": "在目标服务后台获取 API Key 或管理员 Token（Emby 路径：后台 → API 密钥；OpenList 路径：后台 → 设置 → 其他）。目标接口无需鉴权时留空。"
+        },
+        {
+          "key": "auth_header",
+          "label": "鉴权请求头",
+          "type": "text",
+          "default": "Authorization",
+          "section": "身份鉴权（可选）",
+          "help": "通用 Bearer 与 OpenList/AList 使用 Authorization；Emby/Jellyfin 使用 X-Emby-Token。",
+          "example": "Authorization"
+        },
+        {
+          "key": "auth_prefix",
+          "label": "鉴权值前缀",
+          "type": "text",
+          "default": "Bearer ",
+          "section": "身份鉴权（可选）",
+          "help": "会拼接在密钥之前。通用 Bearer 鉴权请保留 \"Bearer \"（含末尾空格）；Emby 与 OpenList 请清空。",
+          "example": "Bearer "
+        },
+        {
+          "key": "body",
+          "label": "请求体（可选 JSON）",
+          "type": "textarea",
+          "placeholder": "{\"timestamp\":\"{{now}}\"}",
+          "section": "高级请求体与通知",
+          "collapsible": true,
+          "default_open": false,
+          "help": "POST/PUT 请求发送的 JSON 文本，支持 {{now}} 时间戳占位符；GET 请求或 Emby 扫库可留空。",
+          "example": "{\"timestamp\":\"{{now}}\"}"
+        },
+        {
+          "key": "notify",
+          "label": "触发成功后发送通知",
+          "type": "boolean",
+          "default": false,
+          "section": "高级请求体与通知",
+          "collapsible": true,
+          "default_open": false,
+          "help": "开启后每次 Webhook 调用成功均发送通知；高频任务建议关闭以防刷屏。"
+        }
+      ],
+      "action": {
+        "method": "{{method}}",
+        "url": "{{url}}",
+        "headers": {
+          "{{auth_header}}": "{{auth_prefix}}{{auth_token}}"
+        },
+        "body": "{{body}}"
+      },
+      "presets": [
+        {
+          "id": "custom",
+          "label": "通用 HTTP / Webhook",
+          "description": "面向任意外部 HTTP 任务的通用定时触发器。",
+          "cron": "0 */6 * * *",
+          "settings": {
+            "method": "POST",
+            "url": "",
+            "auth_header": "Authorization",
+            "auth_prefix": "Bearer ",
+            "body": "{\"timestamp\":\"{{now}}\"}",
+            "notify": false
+          }
+        },
+        {
+          "id": "emby-scan",
+          "label": "Emby / Jellyfin 定时扫库",
+          "description": "定时调用媒体服务器 /Library/Refresh 触发媒体库扫描。Docker 桥接网络下请将 127.0.0.1 替换为宿主机局域网 IP 或服务名。",
+          "cron": "0 3 * * *",
+          "settings": {
+            "method": "POST",
+            "url": "http://127.0.0.1:8096/Library/Refresh",
+            "auth_header": "X-Emby-Token",
+            "auth_prefix": "",
+            "body": "",
+            "notify": false
+          }
+        },
+        {
+          "id": "openlist-refresh",
+          "label": "OpenList / AList 目录刷新",
+          "description": "定时刷新 OpenList/AList 挂载目录缓存。Docker 桥接网络下请将 127.0.0.1 替换为宿主机局域网 IP 或服务名。",
+          "cron": "*/30 * * * *",
+          "settings": {
+            "method": "POST",
+            "url": "http://127.0.0.1:5244/api/fs/list",
+            "auth_header": "Authorization",
+            "auth_prefix": "",
+            "body": "{\"path\":\"/\",\"refresh\":true,\"page\":1,\"per_page\":20}",
+            "notify": false
+          }
+        }
+      ],
+      "ui": {
+        "tier": "none"
+      }
+    },
+    {
+      "api_version": "prism.plugin/v4",
+      "id": "pt-downloaders",
+      "name": "PT 多下载器编排",
+      "version": "1.0.0",
+      "author": "Prism Official",
+      "category": "服务联动",
+      "description": "统一管理多实例 qBittorrent / Transmission：支持纯 Go Bencode 精准单集勾选下载、最长前缀路径映射与首单探针、硬链暂存、着陆刹车协同与防误删受控管理端点。",
+      "kind": "provider",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "capabilities": [
+        {
+          "key": "pt_downloader",
+          "domain": "downloader",
+          "label": "多下载器编排与精准单集下载"
+        }
+      ],
+      "permissions": [
+        "kv:rw",
+        "ingest:write",
+        "notify:send",
+        "events:publish"
+      ],
+      "secret_keys": [
+        "downloader_password"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 4194304
+      },
+      "resources": {
+        "max_memory_mb": 128,
+        "max_body_bytes": 8388608,
+        "request_timeout_sec": 30
+      },
+      "ui": {
+        "tier": "sdui_v2",
+        "entry_path": "_plugin/ui",
+        "wizards": [
+          {
+            "id": "pt-downloaders-setup",
+            "label": "添加下载器与路径映射向导",
+            "steps": 3
+          }
+        ],
+        "navigation": {
+          "route": "/p/pt-downloaders",
+          "label": "PT 下载器",
+          "icon": "Download",
+          "accent": "emerald",
+          "placement": "sidebar_optional",
+          "search_keywords": [
+            "pt",
+            "下载器",
+            "qbittorrent",
+            "transmission",
+            "硬链",
+            "路径映射"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-downloaders_linux_amd64.tar.gz",
+          "sha256": "611226f8d319e9b95709efeaa9af08c196d334f3a8b4961c6adca50693f17e7f",
+          "size_bytes": 3017291,
+          "entrypoint": "prism-plugin-pt-downloaders"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-downloaders_linux_arm64.tar.gz",
+          "sha256": "4ee491ae0cedd90f71517aedf009479bd8a22f3f6502fae75b6d51e116cd722f",
+          "size_bytes": 2712311,
+          "entrypoint": "prism-plugin-pt-downloaders"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v4",
+      "id": "pt-guardian",
+      "name": "PT 保种卫士与自动化",
+      "version": "1.0.0",
+      "author": "Prism Official",
+      "category": "功能模块",
+      "description": "提供 6 层 Fail-Closed 防误删保种卫士、促销过期止损、带预算与撞车规避的受控刷流引擎，以及 4 态站点保活与未读信摘要推送。",
+      "kind": "automation",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "capabilities": [
+        {
+          "key": "pt_guardian",
+          "domain": "seed_automation",
+          "label": "保种卫士、促销止损、刷流与保活"
+        }
+      ],
+      "permissions": [
+        "kv:rw",
+        "washer:verify",
+        "watchstate:read",
+        "waterfall:read",
+        "downloader:control",
+        "notify:send",
+        "events:publish"
+      ],
+      "secret_keys": [
+        "iyuu_webhook_secret"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 4194304
+      },
+      "resources": {
+        "max_memory_mb": 128,
+        "max_body_bytes": 4194304,
+        "request_timeout_sec": 30
+      },
+      "ui": {
+        "tier": "sdui_v2",
+        "entry_path": "_plugin/ui",
+        "wizards": [
+          {
+            "id": "pt-guardian-setup",
+            "label": "配置保种卫士策略向导",
+            "steps": 3
+          }
+        ],
+        "navigation": {
+          "route": "/p/pt-guardian",
+          "label": "PT 保种卫士",
+          "icon": "ShieldCheck",
+          "accent": "amber",
+          "placement": "sidebar_optional",
+          "search_keywords": [
+            "pt",
+            "保种",
+            "防误删",
+            "刷流",
+            "止损",
+            "保活",
+            "hr"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-guardian_linux_amd64.tar.gz",
+          "sha256": "1416a8d8cdd5362a9eb8cc2494d8f0c051c3587f3b0c3f1b3d90b5e5e0a57f6d",
+          "size_bytes": 2949307,
+          "entrypoint": "prism-plugin-pt-guardian"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-guardian_linux_arm64.tar.gz",
+          "sha256": "b2ffb18dd6daab4b8f17dd99f9ed6fbd47d05d95af681cd1fbda1e961e0f82aa",
+          "size_bytes": 2657273,
+          "entrypoint": "prism-plugin-pt-guardian"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v4",
+      "id": "pt-sites",
+      "name": "PT 站点索引与元数据",
+      "version": "1.0.0",
+      "author": "Prism Official",
+      "category": "资源搜源",
+      "description": "统一管理 PT 站点索引：内置 15+ 声明式 YAML 预设、Prowlarr 桥接、CookieCloud 同步与受限 Goja JS 自定义站点沙盒。",
+      "kind": "provider",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "capabilities": [
+        {
+          "key": "pt_search",
+          "domain": "pt_indexer",
+          "label": "PT 站点索引与搜索",
+          "priority_eligible": true
+        }
+      ],
+      "permissions": [
+        "kv:rw",
+        "notify:send"
+      ],
+      "secret_keys": [
+        "cookiecloud_password"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 4194304
+      },
+      "resources": {
+        "max_memory_mb": 192,
+        "max_body_bytes": 4194304,
+        "request_timeout_sec": 30
+      },
+      "ui": {
+        "tier": "sdui_v2",
+        "entry_path": "_plugin/ui",
+        "wizards": [
+          {
+            "id": "pt-sites-setup",
+            "label": "添加 PT 站点向导",
+            "steps": 3
+          }
+        ],
+        "navigation": {
+          "route": "/p/pt-sites",
+          "label": "PT 站点",
+          "icon": "Globe",
+          "accent": "sky",
+          "placement": "sidebar_optional",
+          "search_keywords": [
+            "pt",
+            "站点",
+            "索引",
+            "mteam",
+            "nexusphp",
+            "prowlarr",
+            "cookiecloud"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-sites_linux_amd64.tar.gz",
+          "sha256": "cd23d23db2aa34ebd2fa3c96af7a39b68889eab784fde837e7ade902e1348e8d",
+          "size_bytes": 5829957,
+          "entrypoint": "prism-plugin-pt-sites"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pt-sites_linux_arm64.tar.gz",
+          "sha256": "c9d905fa7263ba295f0e2bb8cb53b5c821172acc06685cf153eb4b0e7cca1c71",
+          "size_bytes": 5258253,
+          "entrypoint": "prism-plugin-pt-sites"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "nextfind_relay_hdhive",
+      "name": "影巢中转",
+      "version": "1.3.3",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "连接影巢中转服务检索资源并通过本地 115 通道秒存，支持显示授权与本周剩余次数。",
+      "kind": "search_source",
+      "runtime": "declarative",
+      "runtime_kind": "declarative",
+      "entry": "adapter.json",
+      "custom_address": true,
+      "unlock_limit_supported": true,
+      "guide": {
+        "title": "影巢中转接入与配置说明",
+        "summary": "安装后前往「资源渠道 → 网盘搜片 → 搜源扩展包」填写中转服务地址与授权密钥。",
+        "steps": [
+          "安装并启用「影巢中转」插件后，前往 Prism「资源渠道 → 网盘搜片 → 搜源扩展包」找到「影巢中转」。",
+          "联系你的中转服务提供方获取「中转服务地址」（http/https 根地址）与「授权码」，依次填入并保存。",
+          "确保 Prism 已配置可用的本地 115 通道，搜源命中后将自动通过本地 115 秒存。",
+          "渠道卡片中的「授权」显示当前授权备注，「剩余次数」展示当前周期（每周）剩余的解锁或查询配额。"
+        ],
+        "example": "https://relay.example.com"
+      },
+      "user_info_fields": [
+        {
+          "key": "label",
+          "label": "授权"
+        },
+        {
+          "key": "weekly_points_remaining",
+          "label": "剩余次数"
+        }
+      ],
+      "ui": {
+        "tier": "none"
+      },
+      "archive": {
+        "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/nextfind_relay_hdhive.zip",
+        "sha256": "68413e25673f09ff061fd8cb9bf91fbb7cd387ba285ffac99900518ed49ff16f",
+        "size_bytes": 1975
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "animebt",
+      "name": "动漫 BT RSS 聚合搜源",
+      "version": "1.2.4",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "聚合 Mikan、Nyaa、DMHY 及自定义 RSS，检索并整理动漫磁力链接。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw"
+      ],
+      "secret_keys": [],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/animebt",
+          "label": "动漫 BT",
+          "icon": "Download",
+          "accent": "violet",
+          "placement": "hub_only",
+          "search_keywords": [
+            "anime",
+            "bt",
+            "mikan",
+            "nyaa",
+            "dmhy",
+            "磁力"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/animebt_linux_amd64.tar.gz",
+          "sha256": "f081532baa8bc1db391900699db353e971293f08cf290fd68f18de233734f121",
+          "size_bytes": 3010095,
+          "entrypoint": "prism-plugin-animebt"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/animebt_linux_arm64.tar.gz",
+          "sha256": "527cd19345c1fc9a0b3c56e87482cfb79cd8d7d89ded567ef512f5413b76825e",
+          "size_bytes": 2708044,
+          "entrypoint": "prism-plugin-animebt"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "dian115",
+      "name": "颠影网盘搜源与签到",
+      "version": "2.1.5",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "管理颠影多账号池，支持资源搜源、积分解锁预算控制与每日签到。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw",
+        "notify:send"
+      ],
+      "secret_keys": [
+        "api_key",
+        "shared_secret",
+        "token",
+        "password",
+        "cookie"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 2097152
+      },
+      "schedules": [
+        {
+          "id": "daily-checkin",
+          "spec": "0 9 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/dian115",
+          "label": "颠影搜源",
+          "icon": "Search",
+          "accent": "blue",
+          "placement": "sidebar_optional",
+          "search_keywords": [
+            "dian115",
+            "颠影",
+            "madreel",
+            "115",
+            "搜源",
+            "签到"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/dian115_linux_amd64.tar.gz",
+          "sha256": "78531751514100ed9497a9b4e7544918e8fb8ddcaa3efcfa8f505c6e90669665",
+          "size_bytes": 3258830,
+          "entrypoint": "prism-plugin-dian115"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/dian115_linux_arm64.tar.gz",
+          "sha256": "02db0a993e24d7ab101b580e270435fab3812172abe0aef8b13347ec8b76d2ff",
+          "size_bytes": 2934513,
+          "entrypoint": "prism-plugin-dian115"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "hdhive",
+      "name": "影巢搜源与签到",
+      "version": "1.2.7",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "通过影巢授权或 API Key 执行资源搜源、解锁与每日签到。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw"
+      ],
+      "secret_keys": [
+        "proxy_secret",
+        "proxy_user_key"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/hdhive",
+          "label": "影巢搜源",
+          "icon": "Sparkles",
+          "accent": "amber",
+          "placement": "hub_only",
+          "search_keywords": [
+            "hdhive",
+            "影巢",
+            "签到",
+            "解锁",
+            "搜源"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/hdhive_linux_amd64.tar.gz",
+          "sha256": "c3d775035c50c280f0e36f736ad5a1e0876c20e59f64104060a7dd3421285e9c",
+          "size_bytes": 3035500,
+          "entrypoint": "prism-plugin-hdhive"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/hdhive_linux_arm64.tar.gz",
+          "sha256": "20c843a1d383f6c15427fd1a398d4b8611aa61476dab65c4810ab852207c0983",
+          "size_bytes": 2732296,
+          "entrypoint": "prism-plugin-hdhive"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "msgo",
+      "name": "MSGO 云端资源搜源",
+      "version": "1.2.3",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "对接自建 MSGO 服务，检索云端资源并提交转存。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw"
+      ],
+      "secret_keys": [
+        "password"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/msgo",
+          "label": "MSGO 搜源",
+          "icon": "Database",
+          "accent": "blue",
+          "placement": "hub_only",
+          "search_keywords": [
+            "msgo",
+            "云端",
+            "搜源",
+            "转存"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/msgo_linux_amd64.tar.gz",
+          "sha256": "2fc3d206448807c08d1be68caf195b5b9e1afb4a29acd06592cc64f735bb874a",
+          "size_bytes": 2977605,
+          "entrypoint": "prism-plugin-msgo"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/msgo_linux_arm64.tar.gz",
+          "sha256": "4916ad09b1e8904474d3e15f317a0bcc0a71c33fa97651f98f6c6f42bd3a97bc",
+          "size_bytes": 2681548,
+          "entrypoint": "prism-plugin-msgo"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "nextfind",
+      "name": "NextFind 资源聚合搜源",
+      "version": "1.2.3",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "对接自建 NextFind 服务，聚合检索网盘资源并提交转存。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw"
+      ],
+      "secret_keys": [
+        "password"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/nextfind",
+          "label": "NextFind 搜源",
+          "icon": "Compass",
+          "accent": "emerald",
+          "placement": "hub_only",
+          "search_keywords": [
+            "nextfind",
+            "搜源",
+            "转存",
+            "115",
+            "网盘"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/nextfind_linux_amd64.tar.gz",
+          "sha256": "596adcb197e959ade5efa4c0c2f17ea1466fee5dd5867f3772bab6dcfe5e25b9",
+          "size_bytes": 3003919,
+          "entrypoint": "prism-plugin-nextfind"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/nextfind_linux_arm64.tar.gz",
+          "sha256": "bfb24e7bbc03412f0a52a1a114c50649e3897a6916468e39a5c0fd5481be5dae",
+          "size_bytes": 2699921,
+          "entrypoint": "prism-plugin-nextfind"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "pansou",
+      "name": "PanSou 网盘聚合搜源",
+      "version": "1.2.3",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "对接自建 PanSou 服务，聚合检索多网盘分享链接。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw"
+      ],
+      "secret_keys": [
+        "api_key"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/pansou",
+          "label": "PanSou 搜源",
+          "icon": "Search",
+          "accent": "sky",
+          "placement": "hub_only",
+          "search_keywords": [
+            "pansou",
+            "搜源",
+            "网盘",
+            "115",
+            "夸克"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pansou_linux_amd64.tar.gz",
+          "sha256": "9bd34653874bd6f69c636785bf33582af20489cde58e06101ca046c49365954d",
+          "size_bytes": 2970537,
+          "entrypoint": "prism-plugin-pansou"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/pansou_linux_arm64.tar.gz",
+          "sha256": "6e66705789588ad0084397dddf3e5ce0c1fb2f50b43c970968f725e871ba2336",
+          "size_bytes": 2672575,
+          "entrypoint": "prism-plugin-pansou"
+        }
+      }
+    },
+    {
+      "api_version": "prism.plugin/v3",
+      "id": "telegram",
+      "name": "Telegram 频道搜源",
+      "version": "2.1.4",
+      "author": "Prism Community",
+      "category": "资源搜源",
+      "description": "检索公开 Telegram 频道分享资源，可按需开启本地历史索引与定时同步。",
+      "kind": "search_source",
+      "runtime": "managed_process",
+      "runtime_kind": "managed_process",
+      "permissions": [
+        "kv:rw"
+      ],
+      "secret_keys": [
+        "bot_token"
+      ],
+      "storage": {
+        "mode": "isolated_kv",
+        "max_bytes": 1048576
+      },
+      "schedules": [
+        {
+          "id": "sync-history",
+          "spec": "0 */6 * * *",
+          "enabled_by_default": false
+        }
+      ],
+      "ui": {
+        "tier": "sdui_v1",
+        "entry_path": "_plugin/ui",
+        "navigation": {
+          "route": "/p/telegram",
+          "label": "TG 搜源",
+          "icon": "Globe",
+          "accent": "blue",
+          "placement": "hub_only",
+          "search_keywords": [
+            "telegram",
+            "tg",
+            "频道",
+            "搜源",
+            "历史索引"
+          ]
+        }
+      },
+      "packages": {
+        "linux_amd64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/telegram_linux_amd64.tar.gz",
+          "sha256": "1de2dac02d0433b6e5c59b4b9e845207ea75cc268a5dc7971ac2bfa10618d82c",
+          "size_bytes": 3025873,
+          "entrypoint": "prism-plugin-telegram"
+        },
+        "linux_arm64": {
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.4.0-plugins.1/telegram_linux_arm64.tar.gz",
+          "sha256": "2a8d66d53e30188022e15e8849d6bf69d34debdc5703eda4c8cc86bcb73034d2",
+          "size_bytes": 2724368,
+          "entrypoint": "prism-plugin-telegram"
+        }
+      }
+    }
+  ],
+  "bundles": [
+    {
+      "api_version": "prism.bundle/v1",
+      "id": "pt-starter-bundle",
+      "name": "PT 全家桶套装",
+      "version": "1.0.0",
+      "category": "精选套装",
+      "description": "一键安装外置 Protocol v4 PT 三件套：站点索引与元数据（pt-sites）、多下载器编排与精准单集（pt-downloaders）、6 层防误删保种卫士与自动化（pt-guardian）。",
+      "tags": [
+        "pt",
+        "v4",
+        "downloader",
+        "seed-guardian",
+        "official"
+      ],
+      "recommended": true,
+      "members": [
+        {
+          "plugin_id": "pt-sites",
+          "min_version": "1.0.0",
+          "required": true,
+          "install_order": 1,
+          "role": "pt_indexer"
+        },
+        {
+          "plugin_id": "pt-downloaders",
+          "min_version": "1.0.0",
+          "required": true,
+          "install_order": 2,
+          "role": "downloader"
+        },
+        {
+          "plugin_id": "pt-guardian",
+          "min_version": "1.0.0",
+          "required": true,
+          "install_order": 3,
+          "role": "seed_automation"
+        }
+      ],
+      "wizard_steps": [
+        {
+          "id": "configure-sites",
+          "title": "配置 PT 站点索引",
+          "description": "选择 15+ 内置站点 YAML 预设、Prowlarr 桥接或 CookieCloud 同步。",
+          "plugin_id": "pt-sites",
+          "action": "open_wizard:pt-sites-setup"
+        },
+        {
+          "id": "configure-downloaders",
+          "title": "接入下载器与路径映射",
+          "description": "添加 qBittorrent / Transmission 实例，后续支持首单探针自动推导路径映射。",
+          "plugin_id": "pt-downloaders",
+          "action": "open_wizard:pt-downloaders-setup",
+          "depends_on": [
+            "configure-sites"
+          ]
+        },
+        {
+          "id": "configure-guardian",
+          "title": "设定保种卫士安全策略",
+          "description": "默认启用 Dry-Run 演练与 6 层防误删护栏，并按需配置止损、刷流预算与保活。",
+          "plugin_id": "pt-guardian",
+          "action": "open_wizard:pt-guardian-setup",
+          "depends_on": [
+            "configure-downloaders"
+          ]
+        }
+      ],
+      "default_pipeline": {
+        "append_source": "pt:all",
+        "pt_mode": "controlled",
+        "dry_run_default": true
+      }
+    }
+  ]
+}

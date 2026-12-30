@@ -1,0 +1,67 @@
+{
+  "bundles": [
+    {
+      "api_version": "prism.bundle/v1",
+      "id": "pt-starter-bundle",
+      "name": "PT 全家桶套装",
+      "version": "1.0.0",
+      "category": "精选套装",
+      "description": "一键安装外置 Protocol v4 PT 三件套：站点索引与元数据（pt-sites）、多下载器编排与精准单集（pt-downloaders）、6 层防误删保种卫士与自动化（pt-guardian）。",
+      "tags": ["pt", "v4", "downloader", "seed-guardian", "official"],
+      "recommended": true,
+      "members": [
+        {
+          "plugin_id": "pt-sites",
+          "min_version": "1.0.0",
+          "required": true,
+          "install_order": 1,
+          "role": "pt_indexer"
+        },
+        {
+          "plugin_id": "pt-downloaders",
+          "min_version": "1.0.0",
+          "required": true,
+          "install_order": 2,
+          "role": "downloader"
+        },
+        {
+          "plugin_id": "pt-guardian",
+          "min_version": "1.0.0",
+          "required": true,
+          "install_order": 3,
+          "role": "seed_automation"
+        }
+      ],
+      "wizard_steps": [
+        {
+          "id": "configure-sites",
+          "title": "配置 PT 站点索引",
+          "description": "选择 15+ 内置站点 YAML 预设、Prowlarr 桥接或 CookieCloud 同步。",
+          "plugin_id": "pt-sites",
+          "action": "open_wizard:pt-sites-setup"
+        },
+        {
+          "id": "configure-downloaders",
+          "title": "接入下载器与路径映射",
+          "description": "添加 qBittorrent / Transmission 实例，后续支持首单探针自动推导路径映射。",
+          "plugin_id": "pt-downloaders",
+          "action": "open_wizard:pt-downloaders-setup",
+          "depends_on": ["configure-sites"]
+        },
+        {
+          "id": "configure-guardian",
+          "title": "设定保种卫士安全策略",
+          "description": "默认启用 Dry-Run 演练与 6 层防误删护栏，并按需配置止损、刷流预算与保活。",
+          "plugin_id": "pt-guardian",
+          "action": "open_wizard:pt-guardian-setup",
+          "depends_on": ["configure-downloaders"]
+        }
+      ],
+      "default_pipeline": {
+        "append_source": "pt:all",
+        "pt_mode": "controlled",
+        "dry_run_default": true
+      }
+    }
+  ]
+}
