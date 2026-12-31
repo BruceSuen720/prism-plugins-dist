@@ -2,7 +2,7 @@
   "api_version": "prism.plugin/v3",
   "name": "Prism 官方插件市场",
   "visibility": "public",
-  "updated_at": "2026-12-31T16:23:32Z",
+  "updated_at": "2026-12-31T17:38:13Z",
   "plugins": [
     {
       "api_version": "prism.plugin/v3",
@@ -52,15 +52,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/115-checkin_linux_amd64.tar.gz",
-          "sha256": "1111b858771a66fac9eed43b930be67b3c4ecc2d530a50fd2ed44374414fb028",
-          "size_bytes": 2920380,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/115-checkin_linux_amd64.tar.gz",
+          "sha256": "2ef7d98559d9e3496a8743968f0cd2c19827544f7d28b5d1b0f56c6e3389edc2",
+          "size_bytes": 2920382,
           "entrypoint": "prism-plugin-115-checkin"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/115-checkin_linux_arm64.tar.gz",
-          "sha256": "f38980d67938d065d5c27e6a0081007c8d852c5295737b6203d38b2583cc717a",
-          "size_bytes": 2627095,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/115-checkin_linux_arm64.tar.gz",
+          "sha256": "a8c704db05bda1d63e1e15f1fba5949fcd67b7f99678fa497c59a69b793fb8fc",
+          "size_bytes": 2627088,
           "entrypoint": "prism-plugin-115-checkin"
         }
       }
@@ -115,15 +115,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/chart-auto-sub_linux_amd64.tar.gz",
-          "sha256": "d42fcd535078e9b15aac2beedb5b6bbccc0b222a1b73e7963822110e12d93b08",
-          "size_bytes": 2948668,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/chart-auto-sub_linux_amd64.tar.gz",
+          "sha256": "7018f80e289a00b3bfc5a28e65e3452742c57231b9a12b6b31e69f6a115ebcc9",
+          "size_bytes": 2948665,
           "entrypoint": "prism-plugin-chart-auto-sub"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/chart-auto-sub_linux_arm64.tar.gz",
-          "sha256": "847450ed8a6260acaf0cf08ded1814d0ec4040e5dbf71f0575c4a7cb225d0cfe",
-          "size_bytes": 2653812,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/chart-auto-sub_linux_arm64.tar.gz",
+          "sha256": "9f60973c51c2a95ed69148f7469bf9c71d09f79624a294e8d7245855ff31ef03",
+          "size_bytes": 2653817,
           "entrypoint": "prism-plugin-chart-auto-sub"
         }
       }
@@ -184,15 +184,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/douban-assistant_linux_amd64.tar.gz",
-          "sha256": "2f0b1d667518ad65b47fb370fd567d81d2773f21a3a97101263b9d392cba2aaf",
-          "size_bytes": 3002293,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/douban-assistant_linux_amd64.tar.gz",
+          "sha256": "f112395da43b3b987435350f8b6b5677d5f5dc01d258f2dc0ed15eb2edcd0734",
+          "size_bytes": 3002290,
           "entrypoint": "prism-plugin-douban-assistant"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/douban-assistant_linux_arm64.tar.gz",
-          "sha256": "b895d14308cc2b9b38342bb79aeff3d9dfb45662435a73def49da728e6a5765c",
-          "size_bytes": 2703104,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/douban-assistant_linux_arm64.tar.gz",
+          "sha256": "290f7f48e613aa6274420f65f88f9a8b885a0950172510ccefc24d6ebde15684",
+          "size_bytes": 2703092,
           "entrypoint": "prism-plugin-douban-assistant"
         }
       }
@@ -245,15 +245,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-site-message_linux_amd64.tar.gz",
-          "sha256": "d3b193cf2206dc768b931850f7ba09460ac129f97608e4de5e54e67fa71c408e",
-          "size_bytes": 2920627,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-site-message_linux_amd64.tar.gz",
+          "sha256": "fff8386eb1bbf23fb31a36ec041e63df93136f781ef98ca2503384997eae0519",
+          "size_bytes": 2920619,
           "entrypoint": "prism-plugin-pt-site-message"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-site-message_linux_arm64.tar.gz",
-          "sha256": "7ed5df3126e0b244fc02a6d27fe490d0d1d7285cd03371d12f329db6c3619b0f",
-          "size_bytes": 2627461,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-site-message_linux_arm64.tar.gz",
+          "sha256": "74cd437d03f2583bc36f39b71197d4d5312cd0a89f11bced7be206f71d35aabd",
+          "size_bytes": 2627455,
           "entrypoint": "prism-plugin-pt-site-message"
         }
       }
@@ -308,15 +308,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/subscribe-reminder_linux_amd64.tar.gz",
-          "sha256": "46b4a40575f9d29222437771b4f3399d2f7ee7db61dc9db571cc41ec3180486c",
-          "size_bytes": 2925833,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/subscribe-reminder_linux_amd64.tar.gz",
+          "sha256": "446fcefd42ad0edfe2abaddd6b1c62aa1831c4984d39eb83031ff73c08cd9df1",
+          "size_bytes": 2925818,
           "entrypoint": "prism-plugin-subscribe-reminder"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/subscribe-reminder_linux_arm64.tar.gz",
-          "sha256": "37c36a94902c4e9f21eee423727817d614c9852a49ae0f01bc693ee84b9ca98a",
-          "size_bytes": 2633565,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/subscribe-reminder_linux_arm64.tar.gz",
+          "sha256": "9617ca312155768c53bfb1fa2c89f3323cf9d539528d6309f104c0a10231072e",
+          "size_bytes": 2633547,
           "entrypoint": "prism-plugin-subscribe-reminder"
         }
       }
@@ -755,15 +755,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-downloaders_linux_amd64.tar.gz",
-          "sha256": "b80e152adc07533044ba946d2c437d1e7f0293344d06bf4a1aebbdfc48dc6273",
-          "size_bytes": 3017288,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-downloaders_linux_amd64.tar.gz",
+          "sha256": "5fc85176189baab31383f56f0b588a5476a14135fad3a0c4a1dd8919ebd11761",
+          "size_bytes": 3017276,
           "entrypoint": "prism-plugin-pt-downloaders"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-downloaders_linux_arm64.tar.gz",
-          "sha256": "00fe4b7a57352487bab44827e28445bda60cee42f99a9a612c8555a453c12202",
-          "size_bytes": 2712307,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-downloaders_linux_arm64.tar.gz",
+          "sha256": "7d9cce62e39e71ffcac7f51f2d89ba83f8d6fd94c323c448b71c2fc208efdc5e",
+          "size_bytes": 2712300,
           "entrypoint": "prism-plugin-pt-downloaders"
         }
       }
@@ -836,15 +836,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-guardian_linux_amd64.tar.gz",
-          "sha256": "72e2bb1290db04d8498c78bc314eb82bfb6af092493712b13e261f63cf216d19",
-          "size_bytes": 2949315,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-guardian_linux_amd64.tar.gz",
+          "sha256": "de35e7feb1c2f563077aa69e00c8ac70196ca1da513d9d775548dcce38aa8813",
+          "size_bytes": 2949313,
           "entrypoint": "prism-plugin-pt-guardian"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-guardian_linux_arm64.tar.gz",
-          "sha256": "f761988d9b7e9658e893de5fd149af2f08c7294f11618d022179b294bdcb7c19",
-          "size_bytes": 2657279,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-guardian_linux_arm64.tar.gz",
+          "sha256": "1c8e175f78169053ce09e284f2599125f4fdc7d2ef516d9d85f9bf6cb16928bd",
+          "size_bytes": 2657271,
           "entrypoint": "prism-plugin-pt-guardian"
         }
       }
@@ -853,7 +853,7 @@
       "api_version": "prism.plugin/v4",
       "id": "pt-sites",
       "name": "PT 站点索引与元数据",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Prism Official",
       "category": "资源搜源",
       "description": "统一管理 PT 站点索引：内置 15+ 声明式 YAML 预设、Prowlarr 桥接、CookieCloud 同步与受限 Goja JS 自定义站点沙盒。",
@@ -913,15 +913,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-sites_linux_amd64.tar.gz",
-          "sha256": "b60c233ba91b7d4a3b1f4960ba03d33deaa56f988f1b6f6480b58c0a91f37db4",
-          "size_bytes": 5830391,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-sites_linux_amd64.tar.gz",
+          "sha256": "e883afeaba1b7a9eccd286f8166c74727a51b31e4c8b0e6acd747a6278b0c7c4",
+          "size_bytes": 5880970,
           "entrypoint": "prism-plugin-pt-sites"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pt-sites_linux_arm64.tar.gz",
-          "sha256": "6a190a15ac9cd19366a0040d71ecc04f84f60eb50270a6383aa8f97b19ec0306",
-          "size_bytes": 5260140,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pt-sites_linux_arm64.tar.gz",
+          "sha256": "f39b4e686dc53836ee7a6b0ee9ace46bb44dd7c67b8cdab80323acf72ede64ba",
+          "size_bytes": 5306821,
           "entrypoint": "prism-plugin-pt-sites"
         }
       }
@@ -965,7 +965,7 @@
         "tier": "none"
       },
       "archive": {
-        "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/nextfind_relay_hdhive.zip",
+        "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/nextfind_relay_hdhive.zip",
         "sha256": "68413e25673f09ff061fd8cb9bf91fbb7cd387ba285ffac99900518ed49ff16f",
         "size_bytes": 1975
       }
@@ -1010,14 +1010,14 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/animebt_linux_amd64.tar.gz",
-          "sha256": "da885d20fc9c101ebda02e250aa939aadfbd934be2b4ced5703d13c1837b41b7",
-          "size_bytes": 3010106,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/animebt_linux_amd64.tar.gz",
+          "sha256": "1c94c7ffc687097e95588f3976757c4582b4d3bdb6cfbd69e152cf8cc6954792",
+          "size_bytes": 3010092,
           "entrypoint": "prism-plugin-animebt"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/animebt_linux_arm64.tar.gz",
-          "sha256": "81e722e780e4ded93e78753d2c8b537195cd699e600a694efa8bdef7b98d8702",
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/animebt_linux_arm64.tar.gz",
+          "sha256": "218213afb1f2bfcd517339766276fad9bb8b6108dccc476766447989e13ed654",
           "size_bytes": 2708049,
           "entrypoint": "prism-plugin-animebt"
         }
@@ -1077,15 +1077,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/dian115_linux_amd64.tar.gz",
-          "sha256": "889071ef9da3322020fd2525a9b6dcbc7c9c76615686edd795741332f70afa7f",
-          "size_bytes": 3258843,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/dian115_linux_amd64.tar.gz",
+          "sha256": "485dfbbd26b674f680739ed3e7b6f8554ac6836fe8a7fa049ce0fc854c72f66b",
+          "size_bytes": 3258837,
           "entrypoint": "prism-plugin-dian115"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/dian115_linux_arm64.tar.gz",
-          "sha256": "a1587b7baf5f71ce611275ffa13cc971b4e853106f0d2d0051cce7cb05638dfc",
-          "size_bytes": 2934516,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/dian115_linux_arm64.tar.gz",
+          "sha256": "966e3869fb08016dd214d13c8d485d7f1250e8d4b95df8a64eb2538a63770757",
+          "size_bytes": 2934514,
           "entrypoint": "prism-plugin-dian115"
         }
       }
@@ -1132,15 +1132,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/hdhive_linux_amd64.tar.gz",
-          "sha256": "12591451f106e6c6ddab930bb2f5771c0a96b49fa8306b0b2973db39d44950ab",
-          "size_bytes": 3035510,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/hdhive_linux_amd64.tar.gz",
+          "sha256": "a3552057efdbfee02701a8d863dc6db88cdb2cb8e61d7d52ae99e75ee54eb851",
+          "size_bytes": 3035501,
           "entrypoint": "prism-plugin-hdhive"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/hdhive_linux_arm64.tar.gz",
-          "sha256": "6f8049d4aac4721252914f83f64723f9a98c120a26279e20b305201436612b16",
-          "size_bytes": 2732299,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/hdhive_linux_arm64.tar.gz",
+          "sha256": "90acfa5f883035c019d0bf643e8b03c44d88a13405a7920585aac249e26bd4c6",
+          "size_bytes": 2732288,
           "entrypoint": "prism-plugin-hdhive"
         }
       }
@@ -1185,15 +1185,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/msgo_linux_amd64.tar.gz",
-          "sha256": "49a7a7a6ef2506c7af3414d587da6bb94f2d05de109bde79600e0f8a42ee201e",
-          "size_bytes": 2977608,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/msgo_linux_amd64.tar.gz",
+          "sha256": "c5001d8fea644a0b289f80fe4f439388a58abcf6fdc4ad3ebd0560b465ca4d63",
+          "size_bytes": 2977601,
           "entrypoint": "prism-plugin-msgo"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/msgo_linux_arm64.tar.gz",
-          "sha256": "46ec913cc55046556fbe6545e77d2b8235fec8aae8859d2039735bf1ff0879b0",
-          "size_bytes": 2681563,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/msgo_linux_arm64.tar.gz",
+          "sha256": "c705b0dd9c93b1d03386129d885acf3ec44538e5a8168a42ef6970a5b2d9ec52",
+          "size_bytes": 2681529,
           "entrypoint": "prism-plugin-msgo"
         }
       }
@@ -1239,15 +1239,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/nextfind_linux_amd64.tar.gz",
-          "sha256": "319481fc6a7cd1234e0325df10c57daa771bc0643c23af21751df107df20bd70",
-          "size_bytes": 3003921,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/nextfind_linux_amd64.tar.gz",
+          "sha256": "caba9680d96490e16798bdf81ff97642863632437156cb9fc4811cdd810385ce",
+          "size_bytes": 3003918,
           "entrypoint": "prism-plugin-nextfind"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/nextfind_linux_arm64.tar.gz",
-          "sha256": "9a32f2ed2579e987cf34c6e6789cc95f19b1c8655ea689bc0d5ead167bcf21e2",
-          "size_bytes": 2699923,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/nextfind_linux_arm64.tar.gz",
+          "sha256": "4c44a18c3f586dfa4a170af7a2e524cf03dc2a86c7f8038b014a79334afbff49",
+          "size_bytes": 2699900,
           "entrypoint": "prism-plugin-nextfind"
         }
       }
@@ -1293,15 +1293,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pansou_linux_amd64.tar.gz",
-          "sha256": "eaae58759e27d6e0d35df142fee3bb7a5974aafc07b2d3cc173f1999970ed190",
-          "size_bytes": 2970543,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pansou_linux_amd64.tar.gz",
+          "sha256": "55d44517c23afc816facf0fadbb5841fc8889a3c4bae1ce8164c358989d60493",
+          "size_bytes": 2970536,
           "entrypoint": "prism-plugin-pansou"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/pansou_linux_arm64.tar.gz",
-          "sha256": "eef9739c91a2db8c51de278559a5b9a0a628f3c7eea376f84eb9ea316aa88bee",
-          "size_bytes": 2672579,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/pansou_linux_arm64.tar.gz",
+          "sha256": "4c533dd38cb52ae13c05fb08e4fa189b9293774d5b080d6799d0f18ba1abf97e",
+          "size_bytes": 2672562,
           "entrypoint": "prism-plugin-pansou"
         }
       }
@@ -1370,15 +1370,15 @@
       },
       "packages": {
         "linux_amd64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/telegram_linux_amd64.tar.gz",
-          "sha256": "2f33c76f7fccee6aca286662e3d902ddf37b2a6d9c45b502d036347b42704d03",
-          "size_bytes": 5066310,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/telegram_linux_amd64.tar.gz",
+          "sha256": "ebf7c5a212e96ca9ee1f48755be37b89f62bdf337b63e52a3f321bfc8f9053c1",
+          "size_bytes": 5066298,
           "entrypoint": "prism-plugin-telegram"
         },
         "linux_arm64": {
-          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.2/telegram_linux_arm64.tar.gz",
-          "sha256": "c48de8d8452605d5ece32573690da99efbe00c0d5d01ccec464e97b27b4f5bc9",
-          "size_bytes": 4530289,
+          "url": "https://github.com/BruceSuen720/prism-plugins-dist/releases/download/v0.5.0-plugins.3/telegram_linux_arm64.tar.gz",
+          "sha256": "eac2a06edba64dbf760045558164de4bbf2f59d61d18db80c597c7eb5a46223d",
+          "size_bytes": 4530295,
           "entrypoint": "prism-plugin-telegram"
         }
       }
